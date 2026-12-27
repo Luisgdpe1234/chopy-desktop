@@ -1,4 +1,3 @@
-# Compilación de Rust y archivos que genera Tauri
-/src-tauri/target/
-/src-tauri/gen/
 node_modules/
+# Instaladores y paquetes generados
+out/

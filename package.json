@@ -1,0 +1,23 @@
+{
+  "name": "chopy",
+  "productName": "Chopy",
+  "version": "0.9.0",
+  "description": "Chopy para Windows",
+  "author": "Chopy",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron-forge start",
+    "package": "electron-forge package",
+    "make": "electron-forge make"
+  },
+  "dependencies": {
+    "electron-squirrel-startup": "1.0.1"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "8.0.1",
+    "@electron-forge/maker-squirrel": "8.0.1",
+    "electron": "45.7.0"
+  }
+}

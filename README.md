@@ -1,30 +1,26 @@
 # Chopy para Windows
 
-Programa de escritorio de Chopy: una ventana propia (sin navegador) que abre el
-panel de Chopy. Hecho con [Tauri](https://tauri.app), así el instalador pesa
-unos pocos MB y usa el motor web que ya trae Windows 10/11 (WebView2).
+Programa de escritorio de Chopy hecho con [Electron](https://www.electronjs.org):
+una ventana propia que abre el panel de Chopy, con pantalla de inicio y aviso sin
+conexión. El instalador es de un solo clic (Squirrel, como el de Discord): muestra una
+animación, instala para el usuario sin pedir administrador, abre la app y crea los
+accesos del escritorio y del menú Inicio.
 
 ## Descargar
 
-Última versión en **[Releases](../../releases/latest)** → `Chopy_x.y.z_x64-setup.exe`.
+Última versión en **[Releases](../../releases/latest)** → `Chopy-Setup.exe`.
 
-## Cómo se compila
-
-GitHub Actions lo compila en Windows en cada cambio (`.github/workflows/build.yml`).
-Para publicar una versión nueva: subir la versión en `src-tauri/tauri.conf.json`
-y `src-tauri/Cargo.toml`, y crear la etiqueta `vX.Y.Z`:
+## Desarrollo
 
 ```bash
-git tag v0.9.1 && git push origin v0.9.1
+npm install
+npm start       # abrir el programa para probarlo
+npm run make    # generar el instalador → out/make/squirrel.windows/x64/Chopy-Setup.exe
 ```
 
-En local (requiere Rust y las Build Tools de Visual Studio):
+- `src/main.js`: ventanas, pantalla de inicio, sin conexión y dirección del panel (`APP_URL`).
+- `src/splash.html`: pantalla de inicio y aviso sin conexión.
+- `forge.config.js`: nombre, iconos e instalador.
+- `assets/loading.gif`: animación del instalador.
 
-```bash
-npx @tauri-apps/cli@2.13.0 dev     # abrir para probar
-npx @tauri-apps/cli@2.13.0 build   # generar el instalador
-```
-
-- `dist/index.html`: pantalla de arranque (logo, carga y aviso sin conexión). Aquí está la dirección del panel.
-- `src-tauri/tauri.conf.json`: ventana e instalador.
-- `app-icon.png`: origen de los iconos (`npx @tauri-apps/cli@2.13.0 icon app-icon.png`).
+Para una versión nueva, subir `version` en `package.json` y volver a generar el instalador.
